@@ -4,11 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  Globe, MapPin, TrendingUp, Star, PhoneMissed, RefreshCw, Megaphone, Info, MessageSquareQuote, CalendarCheck, Menu, X, ChevronDown, ArrowRight,
+  Globe, MapPin, TrendingUp, Star, PhoneMissed, RefreshCw, Megaphone, CalendarCheck, Menu, X, ChevronDown, ArrowRight,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import BookButton from "./BookButton";
-import { ARTICLES } from "../lib/resources";
 
 type Item = { href: string; label: string; desc: string; Icon: LucideIcon; tag?: string };
 
@@ -38,16 +37,13 @@ const PRODUCT: { title: string; items: Item[] }[] = [
   },
 ];
 
-const COMPANY: Item[] = [
-  { href: "/about", label: "About", desc: "Who we are and how we operate", Icon: Info },
-  { href: "/testimonials", label: "Testimonials", desc: "What clients say about our team", Icon: MessageSquareQuote },
-];
-
 const TOP = [
   { href: "/work", label: "Our work" },
   { href: "/pricing", label: "Pricing" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/case-studies", label: "Case studies" },
+  { href: "/about", label: "About" },
+  { href: "/testimonials", label: "Testimonials" },
 ];
 
 function MenuLink({ item, onClick }: { item: Item; onClick: () => void }) {
@@ -62,7 +58,7 @@ function MenuLink({ item, onClick }: { item: Item; onClick: () => void }) {
 
 export default function Header() {
   const path = usePathname();
-  const [open, setOpen] = useState<null | "product" | "company">(null);
+  const [open, setOpen] = useState<null | "product">(null);
   const [mobile, setMobile] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const close = () => { setOpen(null); setMobile(false); };
@@ -77,9 +73,7 @@ export default function Header() {
   }, []);
 
   const current = (href: string) => (path === href || path.startsWith(href + "/") ? "page" : undefined);
-  const inCompany = COMPANY.some((c) => path === c.href);
   const inProduct = path.startsWith("/services");
-  const latest = ARTICLES.slice(0, 3);
 
   return (
     <header ref={ref}>
@@ -110,27 +104,6 @@ export default function Header() {
           {TOP.map((t) => (
             <li key={t.href}><Link href={t.href} aria-current={current(t.href)}>{t.label}</Link></li>
           ))}
-          <li onMouseEnter={() => setOpen("company")} onMouseLeave={() => setOpen(null)}>
-            <button type="button" className={`trig${inCompany ? " cur" : ""}`} aria-expanded={open === "company"} aria-haspopup="true" onClick={() => setOpen(open === "company" ? null : "company")}>
-              Company <ChevronDown size={15} aria-hidden="true" className="chev" />
-            </button>
-            {open === "company" && (
-              <div className="panel pcompany" role="menu">
-                <div>
-                  {COMPANY.map((it) => <MenuLink key={it.href} item={it} onClick={close} />)}
-                </div>
-                <div className="platest">
-                  <p className="ptitle">Latest resources</p>
-                  {latest.map((a) => (
-                    <Link key={a.slug} href={`/resources/${a.slug}`} onClick={close}>
-                      <b>{a.title}</b><small>{a.mins} min read</small>
-                    </Link>
-                  ))}
-                  <Link className="pall" href="/resources" onClick={close}>View all resources <ArrowRight size={15} aria-hidden="true" /></Link>
-                </div>
-              </div>
-            )}
-          </li>
         </ul>
 
         <div className="navright">
@@ -147,8 +120,6 @@ export default function Header() {
           {PRODUCT.flatMap((g) => g.items).map((it) => <Link key={it.href} href={it.href} onClick={close}>{it.label}</Link>)}
           <p className="ptitle">Pages</p>
           {TOP.map((t) => <Link key={t.href} href={t.href} onClick={close}>{t.label}</Link>)}
-          <p className="ptitle">Company</p>
-          {COMPANY.map((c) => <Link key={c.href} href={c.href} onClick={close}>{c.label}</Link>)}
           <Link href="/resources" onClick={close}>Resources</Link>
           <Link href="/contact" onClick={close}>Contact</Link>
         </nav>
