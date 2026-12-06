@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TESTIMONIALS } from "../../lib/testimonials";
 import { PageHero, CtaBand } from "../../components/Bits";
 import VideoGrid from "../../components/VideoGrid";
@@ -45,7 +46,7 @@ export default function Testimonials() {
       <section>
         <div className="wrap">
           <h2>Video reviews from our clients</h2>
-          <p className="lead" style={{ marginTop: 18 }}>Hear it straight from the people we work with.</p>
+          <p className="lead" style={{ marginTop: 18 }}>Hear it straight from the people we work with. Worked with us? <Link href="/leave-a-review">Leave a review</Link>.</p>
           <iframe
             src="https://reputationhub.site/reputation/video-collectors/widget/6b1206716dee61a90999ce75?locationId=YUGl5f8NiWsV1Sbbc227"
             title="Client video reviews"

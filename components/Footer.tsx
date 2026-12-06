@@ -23,6 +23,7 @@ export default function Footer() {
             <li><Link href="/work">Our work</Link></li>
             <li><Link href="/case-studies">Case studies</Link></li>
             <li><Link href="/testimonials">Testimonials</Link></li>
+            <li><Link href="/leave-a-review">Leave a review</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/about">About</Link></li>
             <li><Link href="/resources">Resources</Link></li>
