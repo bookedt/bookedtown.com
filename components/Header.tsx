@@ -75,6 +75,20 @@ export default function Header() {
   const current = (href: string) => (path === href || path.startsWith(href + "/") ? "page" : undefined);
   const inProduct = path.startsWith("/services");
 
+  // Ad landing page: logo and one button only, so nothing pulls the visitor away
+  if (path.startsWith("/get-started")) {
+    return (
+      <header ref={ref}>
+        <div className="wrap nav">
+          <Link className="logo" href="/get-started" aria-label="Booked Town">
+            <Image src="/logo.png" alt="Booked Town" width={149} height={46} priority />
+          </Link>
+          <div className="navright"><a className="btn" href="/get-started#audit">Get my free audit</a></div>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header ref={ref}>
       <div className="wrap nav">
