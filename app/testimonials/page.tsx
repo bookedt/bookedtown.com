@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { TESTIMONIALS } from "../../lib/testimonials";
 import { PageHero, CtaBand } from "../../components/Bits";
 import VideoGrid from "../../components/VideoGrid";
 import { VIDEOS } from "../../lib/videos";
@@ -23,25 +22,6 @@ export default function Testimonials() {
           <h2>Video reviews</h2>
           <p className="lead" style={{ marginTop: 18 }}>{VIDEOS.length} clients of our team, on camera.</p>
           <VideoGrid videos={VIDEOS} />
-        </div>
-      </section>
-      <section className="alt">
-        <div className="wrap">
-          <h2>In their words</h2>
-          <div className="grid g2">
-            {TESTIMONIALS.map((t) => (
-              <figure className="card quote" key={t.name}>
-                <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption>
-                  <b>{t.name}</b>
-                  <span>{t.context}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="note" style={{ marginTop: 26, maxWidth: 720 }}>
-            These are clients of Code Nova HQ, the team that builds Booked Town sites. They speak about our team&rsquo;s work, not about Booked Town&rsquo;s monthly plan.
-          </p>
         </div>
       </section>
       <section>
