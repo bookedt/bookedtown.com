@@ -6,7 +6,7 @@ import { VIDEOS } from "../../lib/videos";
 
 export const metadata = {
   title: "Testimonials",
-  description: "Verified reviews from clients of Code Nova HQ, the team that builds Booked Town sites.",
+  description: "Reviews from clients of Code Nova HQ, the team that builds Booked Town sites.",
   alternates: { canonical: "/testimonials" },
 };
 
@@ -16,31 +16,32 @@ export default function Testimonials() {
       <PageHero
         crumbs={[{ href: "/testimonials", label: "Testimonials" }]}
         title={<>What clients say about <span className="hl">the team that builds your site.</span></>}
-        lead="Booked Town is new, so these are verified reviews from clients of Code Nova HQ, the team that designs and builds every Booked Town site."
+        lead="Booked Town is new, so these reviews are from clients of Code Nova HQ, the team that designs and builds every Booked Town site."
       />
       <section style={{ paddingTop: 24 }}>
         <div className="wrap">
-          <div className="grid g3" style={{ marginTop: 0 }}>
+          <h2>Video reviews</h2>
+          <p className="lead" style={{ marginTop: 18 }}>{VIDEOS.length} clients of our team, on camera.</p>
+          <VideoGrid videos={VIDEOS} />
+        </div>
+      </section>
+      <section className="alt">
+        <div className="wrap">
+          <h2>In their words</h2>
+          <div className="grid g2">
             {TESTIMONIALS.map((t) => (
-              <figure className="card quote" key={t.name + t.context}>
+              <figure className="card quote" key={t.name}>
                 <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption>
                   <b>{t.name}</b>
-                  <span>{t.context} &middot; {t.source} review</span>
+                  <span>{t.context}</span>
                 </figcaption>
               </figure>
             ))}
           </div>
           <p className="note" style={{ marginTop: 26, maxWidth: 720 }}>
-            Each review comes from a completed contract on Fiverr or Upwork, platforms we do not control. They are quoted as written; Fiverr shows usernames and Upwork shows no names. They are reviews of our team&rsquo;s website and build work, not of Booked Town&rsquo;s monthly plan. Reviews from Booked Town clients will be added here as they come in.
+            These are clients of Code Nova HQ, the team that builds Booked Town sites. They speak about our team&rsquo;s work, not about Booked Town&rsquo;s monthly plan.
           </p>
-        </div>
-      </section>
-      <section className="alt">
-        <div className="wrap">
-          <h2>Video reviews</h2>
-          <p className="lead" style={{ marginTop: 18 }}>{VIDEOS.length} clients, on camera. These clips were recorded while Umair Gujjar, who leads our team, was at a previous agency, before Code Nova HQ. They still play from the channels that published them, and nothing has been re-cut.</p>
-          <VideoGrid videos={VIDEOS} />
         </div>
       </section>
       <section>

@@ -35,7 +35,7 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
             </div>
             <figcaption>
               <b>{v.name}</b>
-              <span>Video review{v.note ? ` · ${v.note}` : ""}</span>
+              <span>{v.note ?? "Video review"}</span>
             </figcaption>
           </figure>
         );
