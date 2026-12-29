@@ -83,7 +83,7 @@ export default function Header() {
           <Link className="logo" href="/get-started" aria-label="Booked Town">
             <Image src="/logo.png" alt="Booked Town" width={149} height={46} priority />
           </Link>
-          <div className="navright"><a className="btn" href="/get-started#audit">Get my free audit</a></div>
+          <div className="navright"><a className="btn" href="/get-started#audit">Book my free call</a></div>
         </div>
       </header>
     );

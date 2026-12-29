@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LEAD_ENDPOINT } from "../lib/config";
+import { BOOKING_URL, LEAD_ENDPOINT } from "../lib/config";
 
 const TRADES = [
   "Roofing", "HVAC", "Plumbing", "Electrical", "Painting", "Flooring", "Remodeling", "General contractor",
@@ -15,13 +15,15 @@ export default function AuditForm() {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     // Never pretend a lead was received when there is nowhere to send it.
-    if (!LEAD_ENDPOINT) return setState("off");
+    if (!LEAD_ENDPOINT && !BOOKING_URL) return setState("off");
+    // The calendar collects contact details itself, so booking still works without a lead endpoint.
+    if (!LEAD_ENDPOINT) return router.push("/get-started/book");
     const data = Object.fromEntries(new FormData(e.currentTarget));
     setState("sending");
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, source: "get-started" }) });
       if (!r.ok) throw new Error("bad status");
-      router.push("/get-started/thank-you");
+      router.push("/get-started/book");
     } catch {
       setState("error");
     }
@@ -42,8 +44,8 @@ export default function AuditForm() {
         <input type="checkbox" name="smsConsent" value="yes" />
         <span>Text me about my request. Message and data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.</span>
       </label>
-      <button className="btn" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Get my free audit"}</button>
-      {state === "off" && <p className="af-err" role="alert">Online requests aren&rsquo;t switched on yet, so nothing was sent. Please check back soon.</p>}
+      <button className="btn" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Next: pick a time"}</button>
+      {state === "off" && <p className="af-err" role="alert">Online booking isn&rsquo;t switched on yet, so nothing was sent. Please check back soon.</p>}
       {state === "error" && <p className="af-err" role="alert">Your request didn&rsquo;t go through. Please try again.</p>}
       <p className="af-fine">See our <a href="/privacy">privacy policy</a> and <a href="/terms">terms</a>.</p>
     </form>

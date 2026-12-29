@@ -7,7 +7,7 @@ import { Faq } from "../../components/Bits";
 
 export const metadata = {
   title: "More booked jobs for contractors, $297 a month",
-  description: "Website, Google Business Profile, monthly SEO and missed-call text-back for US contractors. Get a free audit.",
+  description: "Website, Google Business Profile, monthly SEO and missed-call text-back for US contractors. Book a free call.",
   alternates: { canonical: "/get-started" },
   robots: { index: false, follow: true },
 };
@@ -35,10 +35,10 @@ const FAQ = [
   { q: "How fast is the site live?", a: "In 7 business days, once we have your details." },
   { q: "Do you guarantee leads?", a: "No. Nobody honest can. We promise the work, done on time and reported every month." },
   { q: "Who owns the domain and reviews?", a: "You do. Your domain, Google profile, reviews and contacts stay yours." },
-  { q: "What is the free audit?", a: "We look at your Google profile and website, show you where competitors in your town are ahead, and tell you what we would change." },
+  { q: "What happens on the free call?", a: "We look at your Google profile and website with you, show where competitors in your town are ahead, and tell you what we would change." },
 ];
 
-function Cta({ children = "Get my free audit" }: { children?: React.ReactNode }) {
+function Cta({ children = "Book my free call" }: { children?: React.ReactNode }) {
   return <a className="btn lx-cta" href="#audit">{children} <ArrowRight size={19} aria-hidden="true" /></a>;
 }
 
@@ -54,7 +54,7 @@ export default function GetStarted() {
           <div className="lx-under">
             <Cta />
             <ul>
-              <li><Check size={16} aria-hidden="true" /> Free audit</li>
+              <li><Check size={16} aria-hidden="true" /> Free strategy call</li>
               <li><Check size={16} aria-hidden="true" /> No long-term contract</li>
               <li><Check size={16} aria-hidden="true" /> Live in 7 business days</li>
             </ul>
@@ -71,11 +71,11 @@ export default function GetStarted() {
               <div><strong>48%</strong><span>have fewer than 10 reviews</span></div>
               <div><strong>38%</strong><span>have no website</span></div>
             </div>
-            <p className="note">Our own research, October 2026. Your free audit shows where you stand in your town.</p>
+            <p className="note">Our own research, October 2026. On your free call we show where you stand in your town.</p>
           </div>
           <div className="lx-form">
-            <h3>Get your free audit</h3>
-            <p>Takes under a minute.</p>
+            <h3>Book your free call</h3>
+            <p>Step 1 of 2: your details. Next you pick a time.</p>
             <AuditForm />
           </div>
         </div>
@@ -136,7 +136,7 @@ export default function GetStarted() {
       <section className="final">
         <div className="wrap">
           <h2>Ready to stop losing calls?</h2>
-          <p className="lead">Get a free audit of your Google profile and website.</p>
+          <p className="lead">Book a free call and we&rsquo;ll go through your Google profile and website with you.</p>
           <Cta />
         </div>
       </section>
