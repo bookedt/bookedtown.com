@@ -34,8 +34,15 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
               )}
             </div>
             <figcaption>
-              <b>{v.name}</b>
-              <span>{v.note ?? "Video review"}</span>
+              {v.logo ? (
+                <span className="vlogo">
+                  <img src={v.logo} alt={`${v.note ?? v.name} logo`} loading="lazy" className={v.logoInvert ? "vinvert" : undefined} />
+                </span>
+              ) : null}
+              <span className="vmeta">
+                <b>{v.name}</b>
+                <span>{v.note ?? "Video review"}</span>
+              </span>
             </figcaption>
           </figure>
         );
