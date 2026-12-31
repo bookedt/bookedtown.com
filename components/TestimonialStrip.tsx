@@ -7,7 +7,7 @@ export default function TestimonialStrip() {
     <section id="reviews" className="alt">
       <div className="wrap">
         <h2>Built by a team clients trust.</h2>
-        <p className="lead" style={{ marginTop: 18 }}>Clients of the team that builds every Booked Town site.</p>
+        <p className="lead" style={{ marginTop: 18 }}>Clients of the Booked Town team, on camera.</p>
         <VideoGrid videos={VIDEOS} />
         <div className="center"><Link className="btn ghost" href="/testimonials">See all reviews &rarr;</Link></div>
       </div>

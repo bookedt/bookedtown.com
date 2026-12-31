@@ -110,7 +110,7 @@ export default function GetStarted() {
       <section>
         <div className="wrap">
           <h2 className="lx-h">Hear it from our team&rsquo;s clients</h2>
-          <p className="lead lx-lead">Clients of the team that builds every Booked Town site.</p>
+          <p className="lead lx-lead">Clients of the Booked Town team, on camera.</p>
           <VideoGrid videos={VIDEOS} />
         </div>
       </section>
