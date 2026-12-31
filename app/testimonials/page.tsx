@@ -5,7 +5,7 @@ import { VIDEOS } from "../../lib/videos";
 
 export const metadata = {
   title: "Testimonials",
-  description: "Reviews from clients of Code Nova HQ, the team that builds Booked Town sites.",
+  description: "Reviews from clients of the team that builds Booked Town sites.",
   alternates: { canonical: "/testimonials" },
 };
 
@@ -15,7 +15,7 @@ export default function Testimonials() {
       <PageHero
         crumbs={[{ href: "/testimonials", label: "Testimonials" }]}
         title={<>What clients say about <span className="hl">the team that builds your site.</span></>}
-        lead="Booked Town is new, so these reviews are from clients of Code Nova HQ, the team that designs and builds every Booked Town site."
+        lead="Booked Town is new, so these reviews are from clients of the team that designs and builds every Booked Town site."
       />
       <section style={{ paddingTop: 24 }}>
         <div className="wrap">
