@@ -32,4 +32,8 @@ export const VIDEOS: Video[] = [
   yt("Adriana Martin", "jY4lLWX129A", "Martin Digital Group", "/clients/martindigitalgroup-com.webp"),
   yt("Becky P", "oBLkLSfmLd0", "Owner of a consulting firm"),
   yt("Abhilasha Jain", "XliznK8gFJ0", "Rhythm N Routes", "/clients/rhythmnroutes.webp"),
+  yt("Jason Klein", "w2AazE56mJM", "Longevity Functional Fitness", "/clients/longevityfunctionalfit.webp"),
+  yt("Cathy McReynolds", "KJwaIEQkyKE", "Bible Business Academy", "/clients/biblebusinessacademy-com.webp"),
+  yt("Margo Sun", "6s1UAXSmBtg", "Video review"),
+  yt("Tim Barnes", "fODS2nKMeEU", "Video review"),
 ];
